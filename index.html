@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HB Hair & Beauty | Prémiový Kadernícky Salón Námestovo</title>
+    <meta name="description" content="HB Hair & Beauty v Námestove - Profesionálne hĺbkové čistenie vlasov, kúry a prémiový hair styling s prvotriednou kozmetikou na Kvetnej 15. Objdenajte sa: 0948 103 640.">
+    <meta name="keywords" content="HB Hair Beauty, kaderníctvo Námestovo, salón Námestovo, čistenie vlasov, vlasové kúry, Kvetná Námestovo">
+    
+    <meta property="og:title" content="HB Hair & Beauty | Kadernícky Salón Námestovo">
+    <meta property="og:description" content="Prémiová starostlivosť o vaše vlasy a krásu v Námestove. Profesionálna kozmetika a precízne ošetrenia.">
+    <meta property="og:type" content="website">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* --- DESIGN SYSTEM & CSS VARIABLES --- */
+        :root {
+            --bg-primary: #FAF8F5;
+            --bg-secondary: #F3EFEA;
+            --bg-card: #FFFFFF;
+            --text-main: #1C1917;
+            --text-muted: #66615C;
+            --accent-gold: #C5A059;
+            --accent-gold-hover: #B08B46;
+            --accent-soft: #E8DFD5;
+            --border-light: rgba(28, 25, 23, 0.08);
+            --font-serif: 'Cormorant Garamond', Georgia, serif;
+            --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            --radius-sm: 8px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+        }
+
+        /* --- RESET & BASE STYLES --- */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* --- TYPOGRAPHY --- */
+        h1, h2, h3, h4 {
+            font-family: var(--font-serif);
+            font-weight: 500;
+            line-height: 1.15;
+            letter-spacing: -0.01em;
+        }
+
+        p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            font-weight: 300;
+        }
+
+        .section-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--accent-gold);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: clamp(2.2rem, 4vw, 3.5rem);
+            margin-bottom: 1.25rem;
+        }
+
+        /* --- UI COMPONENTS --- */
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: var(--text-main);
+            color: var(--bg-primary);
+            padding: 16px 32px;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            letter-spacing: 0.03em;
+            transition: var(--transition);
+            border: 1px solid var(--text-main);
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-gold);
+            border-color: var(--accent-gold);
+            color: #FFFFFF;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(197, 160, 89, 0.25);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: transparent;
+            color: var(--text-main);
+            padding: 16px 32px;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            border: 1px solid var(--border-light);
+            transition: var(--transition);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--text-main);
+            background-color: rgba(28, 25, 23, 0.03);
+            transform: translateY(-2px);
+        }
+
+        /* --- HEADER / NAVIGATION --- */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 24px 0;
+            transition: var(--transition);
+        }
+
+        .header.scrolled {
+            background-color: rgba(250, 248, 245, 0.92);
+            backdrop-filter: blur(12px);
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border-light);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+        }
+
+        .nav-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo span {
+            color: var(--accent-gold);
+            font-style: italic;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-link {
+            font-size: 0.95rem;
+            font-weight: 400;
+            letter-spacing: 0.02em;
+            color: var(--text-main);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background-color: var(--accent-gold);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .phone-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            color: var(--text-main);
+            transition: var(--transition);
+        }
+
+        .phone-link:hover {
+            color: var(--accent-gold);
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--text-main);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            padding: 180px 30px 100px;
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 60px;
+            align-items: center;
+            min-height: 90vh;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--bg-secondary);
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            color: var(--text-main);
+            font-weight: 500;
+            margin-bottom: 24px;
+            border: 1px solid var(--border-light);
+        }
+
+        .hero-badge .stars {
+            color: #E5A93C;
+            display: flex;
+            gap: 2px;
+        }
+
+        .hero-title {
+            font-size: clamp(3rem, 5vw, 4.8rem);
+            line-height: 1.05;
+            margin-bottom: 24px;
+        }
+
+        .hero-title em {
+            font-style: italic;
+            color: var(--accent-gold);
+            font-weight: 400;
+        }
+
+        .hero-description {
+            font-size: 1.15rem;
+            max-width: 520px;
+            margin-bottom: 40px;
+            line-height: 1.7;
+        }
+
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .hero-image-wrapper {
+            position: relative;
+        }
+
+        .hero-image-card {
+            position: relative;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.08);
+            aspect-ratio: 4/5;
+        }
+
+        .hero-image-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .hero-image-card:hover img {
+            transform: scale(1.03);
+        }
+
+        .hero-floating-card {
+            position: absolute;
+            bottom: -30px;
+            left: -40px;
+            background: var(--bg-card);
+            padding: 24px;
+            border-radius: var(--radius-md);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+            border: 1px solid var(--border-light);
+            max-width: 260px;
+        }
+
+        .floating-icon {
+            width: 42px;
+            height: 42px;
+            background: var(--bg-secondary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-gold);
+            margin-bottom: 12px;
+        }
+
+        .floating-text {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 4px;
+        }
+
+        .floating-subtext {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* --- ABOUT SECTION --- */
+        .about-section {
+            padding: 120px 30px;
+            background-color: var(--bg-secondary);
+        }
+
+        .about-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .about-images {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            position: relative;
+        }
+
+        .about-img-1 {
+            border-radius: var(--radius-md);
+            aspect-ratio: 3/4;
+            transform: translateY(-20px);
+        }
+
+        .about-img-2 {
+            border-radius: var(--radius-md);
+            aspect-ratio: 3/4;
+            transform: translateY(20px);
+        }
+
+        .about-features {
+            margin-top: 35px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+        }
+
+        .feature-icon {
+            color: var(--accent-gold);
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+
+        .feature-title {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+            font-family: var(--font-sans);
+        }
+
+        .feature-desc {
+            font-size: 0.88rem;
+        }
+
+        /* --- SERVICES SECTION --- */
+        .services-section {
+            padding: 130px 30px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .services-header {
+            text-align: center;
+            max-width: 650px;
+            margin: 0 auto 70px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .service-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-md);
+            padding: 40px 32px;
+            border: 1px solid var(--border-light);
+            transition: var(--transition);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent-gold);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+        }
+
+        .service-icon-box {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            background-color: var(--bg-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-gold);
+            margin-bottom: 28px;
+            transition: var(--transition);
+        }
+
+        .service-card:hover .service-icon-box {
+            background-color: var(--accent-gold);
+            color: #FFFFFF;
+        }
+
+        .service-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 12px;
+        }
+
+        .service-card p {
+            font-size: 0.95rem;
+            line-height: 1.65;
+            margin-bottom: 24px;
+        }
+
+        .service-link {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--text-main);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: var(--transition);
+        }
+
+        .service-card:hover .service-link {
+            color: var(--accent-gold);
+            gap: 10px;
+        }
+
+        /* --- GALLERY SECTION --- */
+        .gallery-section {
+            padding: 100px 30px;
+            background: var(--bg-secondary);
+        }
+
+        .gallery-container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 50px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            aspect-ratio: 4/5;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.08);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(28,25,23,0.7), transparent 60%);
+            opacity: 0;
+            transition: var(--transition);
+            display: flex;
+            align-items: flex-end;
+            padding: 24px;
+            color: #FFFFFF;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-caption {
+            font-family: var(--font-serif);
+            font-size: 1.25rem;
+        }
+
+        /* --- TESTIMONIALS / REVIEWS SECTION --- */
+        .reviews-section {
+            padding: 130px 30px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .review-card-wrapper {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 60px 80px;
+            border: 1px solid var(--border-light);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.03);
+            text-align: center;
+            position: relative;
+        }
+
+        .quote-icon {
+            font-family: var(--font-serif);
+            font-size: 6rem;
+            color: var(--accent-soft);
+            line-height: 0;
+            position: absolute;
+            top: 60px;
+            left: 60px;
+        }
+
+        .review-stars {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            color: #E5A93C;
+            margin-bottom: 24px;
+        }
+
+        .review-text {
+            font-family: var(--font-serif);
+            font-size: clamp(1.4rem, 2.5vw, 2rem);
+            color: var(--text-main);
+            line-height: 1.4;
+            margin-bottom: 32px;
+            font-style: italic;
+        }
+
+        .author-info {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--accent-soft);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--accent-gold);
+        }
+
+        .author-details h4 {
+            font-family: var(--font-sans);
+            font-size: 1rem;
+            font-weight: 600;
+            text-align: left;
+        }
+
+        .author-details p {
+            font-size: 0.85rem;
+            text-align: left;
+        }
+
+        /* --- LOCATION & CONTACT SECTION --- */
+        .contact-section {
+            padding: 120px 30px;
+            background: var(--bg-secondary);
+        }
+
+        .contact-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+        }
+
+        .contact-info-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 50px;
+            border: 1px solid var(--border-light);
+        }
+
+        .info-list {
+            list-style: none;
+            margin-top: 36px;
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+        }
+
+        .info-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--bg-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-gold);
+            flex-shrink: 0;
+        }
+
+        .info-content h4 {
+            font-family: var(--font-sans);
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .info-content p, .info-content a {
+            font-size: 0.98rem;
+            color: var(--text-muted);
+        }
+
+        .map-wrapper {
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            min-height: 450px;
+            border: 1px solid var(--border-light);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+        }
+
+        .map-wrapper iframe {
+            width: 100%;
+            height: 100%;
+            min-height: 450px;
+            border: 0;
+        }
+
+        /* --- FOOTER --- */
+        .footer {
+            background: var(--text-main);
+            color: #FFFFFF;
+            padding: 80px 30px 40px;
+        }
+
+        .footer-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 60px;
+        }
+
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-brand {
+            font-family: var(--font-serif);
+            font-size: 2.2rem;
+        }
+
+        .footer-brand span {
+            color: var(--accent-gold);
+            font-style: italic;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.7);
+            transition: var(--transition);
+            font-size: 0.95rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-gold);
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: rgba(255,255,255,0.5);
+            font-size: 0.88rem;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        /* --- RESPONSIVE BREAKPOINTS --- */
+        @media (max-width: 1024px) {
+            .hero {
+                grid-template-columns: 1fr;
+                padding-top: 140px;
+                gap: 40px;
+            }
+
+            .hero-floating-card {
+                left: 20px;
+            }
+
+            .about-container {
+                grid-template-columns: 1fr;
+                gap: 50px;
+            }
+
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu, .nav-cta {
+                display: none;
+            }
+
+            .mobile-toggle {
+                display: block;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .review-card-wrapper {
+                padding: 40px 24px;
+            }
+
+            .quote-icon {
+                display: none;
+            }
+
+            .about-features {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-info-card {
+                padding: 30px 24px;
+            }
+
+            .footer-top {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header" id="header">
+        <div class="nav-container">
+            <a href="#" class="logo">HB <span>Hair & Beauty</span></a>
+            
+            <ul class="nav-menu">
+                <li><a href="#o-nas" class="nav-link">O Salóne</a></li>
+                <li><a href="#sluzby" class="nav-link">Služby</a></li>
+                <li><a href="#galeria" class="nav-link">Galéria</a></li>
+                <li><a href="#hodnotenia" class="nav-link">Hodnotenia</a></li>
+                <li><a href="#kontakt" class="nav-link">Kontakt</a></li>
+            </ul>
+
+            <div class="nav-cta">
+                <a href="tel:+421948103640" class="phone-link">
+                    <i data-lucide="phone" style="width: 18px; height: 18px;"></i>
+                    0948 103 640
+                </a>
+                <a href="tel:+421948103640" class="btn-primary" style="padding: 10px 22px; font-size: 0.88rem;">
+                    Objednať sa
+                </a>
+            </div>
+
+            <button class="mobile-toggle" onclick="alert('Pre rezerváciu termínu volajte: 0948 103 640')">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <div class="stars">
+                    <i data-lucide="star" style="width: 14px; fill: currentColor;"></i>
+                    <i data-lucide="star" style="width: 14px; fill: currentColor;"></i>
+                    <i data-lucide="star" style="width: 14px; fill: currentColor;"></i>
+                    <i data-lucide="star" style="width: 14px; fill: currentColor;"></i>
+                    <i data-lucide="star" style="width: 14px; fill: currentColor;"></i>
+                </div>
+                <span>5.0 Hodnotenie na Google • Námestovo</span>
+            </div>
+
+            <h1 class="hero-title">
+                Zdravé, žiarivé & <em>dokonalé vlasy</em> pre vašu krásu
+            </h1>
+
+            <p class="hero-description">
+                Doprajte svojim vlasom prémiovú starostlivosť v exkluzívnom salóne HB Hair & Beauty v Námestove. Pracujeme výhradne s prvotriednou profesionálnou kozmetikou.
+            </p>
+
+            <div class="hero-actions">
+                <a href="tel:+421948103640" class="btn-primary">
+                    <i data-lucide="calendar"></i>
+                    Rezervovať Termín
+                </a>
+                <a href="#sluzby" class="btn-secondary">
+                    Preskúmať Služby
+                </a>
+            </div>
+        </div>
+
+        <div class="hero-image-wrapper">
+            <div class="hero-image-card">
+                <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=1000&q=80" alt="Luxusná úprava vlasov v HB Hair & Beauty">
+            </div>
+
+            <div class="hero-floating-card">
+                <div class="floating-icon">
+                    <i data-lucide="sparkles"></i>
+                </div>
+                <div class="floating-text">Špičková Kozmetika</div>
+                <div class="floating-subtext">Hĺbkové ošetrenia & precízny styling</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-section" id="o-nas">
+        <div class="about-container">
+            <div class="about-images">
+                <img class="about-img-1" src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=800&q=80" alt="Interiér salónu HB Hair Beauty">
+                <img class="about-img-2" src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80" alt="Profesionálne ošetrenie vlasov">
+            </div>
+
+            <div class="about-content">
+                <span class="section-tag">
+                    <i data-lucide="heart" style="width: 14px;"></i> O Salóne
+                </span>
+                <h2 class="section-title">
+                    Vaša koruna krásy si zaslúži odbornú starostlivosť
+                </h2>
+                <p>
+                    V salóne <strong>HB Hair & Beauty</strong> na Kvetnej ulici v Námestove spájame estetiku, relax a profesionálnu vlasovú diagnostiku. Každá návšteva u nás je zážitkom – s dôrazom na zdravie vlasového vlákna a individuálne potreby klientky.
+                </p>
+
+                <div class="about-features">
+                    <div class="feature-item">
+                        <i data-lucide="check-circle-2" class="feature-icon"></i>
+                        <div>
+                            <h4 class="feature-title">Prémiové Produkty</h4>
+                            <p class="feature-desc">Pracujeme výhradne s certifikovanou vysokoúčinnou kozmetikou.</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <i data-lucide="check-circle-2" class="feature-icon"></i>
+                        <div>
+                            <h4 class="feature-title">Precízna Technika</h4>
+                            <p class="feature-desc">Dôkladné hĺbkové čistenie a šetrné postupy pre dlhotrvajúci lesk.</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <i data-lucide="check-circle-2" class="feature-icon"></i>
+                        <div>
+                            <h4 class="feature-title">Individuálny Prístup</h4>
+                            <p class="feature-desc">Konzultácia a zostavenie starostlivosti presne pre váš typ vlasov.</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <i data-lucide="check-circle-2" class="feature-icon"></i>
+                        <div>
+                            <h4 class="feature-title">Priechodná Lokalita</h4>
+                            <p class="feature-desc">Príjemné prostredie v kľudnej časti Námestova na Kvetnej 15.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="services-section" id="sluzby">
+        <div class="services-header">
+            <span class="section-tag">
+                <i data-lucide="scissors" style="width: 14px;"></i> Naša Ponuka
+            </span>
+            <h2 class="section-title">Služby navrhnuté pre maximálnu regeneráciu & štýl</h2>
+            <p>Od špecializovaného čistenia až po elegantný spoločenký styling.</p>
+        </div>
+
+        <div class="services-grid">
+            <div class="service-card">
+                <div>
+                    <div class="service-icon-box">
+                        <i data-lucide="droplets"></i>
+                    </div>
+                    <h3>Hĺbkové Čistenie Vlasov</h3>
+                    <p>Profesionálna detoxikácia vlasov a pokožky hlavy. Odstraňuje nánosy minerálov, silikónov a stylingových produktov pre obnovu prirodzeného objemu.</p>
+                </div>
+                <a href="tel:+421948103640" class="service-link">
+                    Objednať termín <i data-lucide="arrow-right" style="width: 16px;"></i>
+                </a>
+            </div>
+
+            <div class="service-card">
+                <div>
+                    <div class="service-icon-box">
+                        <i data-lucide="sparkles"></i>
+                    </div>
+                    <h3>Regeneračné Kúry & Rituály</h3>
+                    <p>Intenzívna hĺbková výživa pre poškodené a namáhané vlasy. Vracajú vlasom elasticitu, hodvábnu jemnosť a zrkadlový lesk.</p>
+                </div>
+                <a href="tel:+421948103640" class="service-link">
+                    Objednať termín <i data-lucide="arrow-right" style="width: 16px;"></i>
+                </a>
+            </div>
+
+            <div class="service-card">
+                <div>
+                    <div class="service-icon-box">
+                        <i data-lucide="palette"></i>
+                    </div>
+                    <h3>Prémiové Farbenie & Balayage</h3>
+                    <p>Šetrné zosvetľovanie, moderné techniky ako Balayage, Ombré či tónovanie so zachovaním maximálnej integrity vlasu.</p>
+                </div>
+                <a href="tel:+421948103640" class="service-link">
+                    Objednať termín <i data-lucide="arrow-right" style="width: 16px;"></i>
+                </a>
+            </div>
+
+            <div class="service-card">
+                <div>
+                    <div class="service-icon-box">
+                        <i data-lucide="scissors"></i>
+                    </div>
+                    <h3>Dámsky Strih & Styling</h3>
+                    <p>Precízny strih na mieru podľa tvaru tváre a typu vlasov, vrátane fúkanej a záverečnej úpravy pre každodennú eleganciu.</p>
+                </div>
+                <a href="tel:+421948103640" class="service-link">
+                    Objednať termín <i data-lucide="arrow-right" style="width: 16px;"></i>
+                </a>
+            </div>
+
+            <div class="service-card">
+                <div>
+                    <div class="service-icon-box">
+                        <i data-lucide="crown"></i>
+                    </div>
+                    <h3>Spoločenské & Svadobné Účesy</h3>
+                    <p>Luxusný styling pre vaše najvýznamnejšie životné okamihy. Od elegantných drdolov po jemné romantické vlny.</p>
+                </div>
+                <a href="tel:+421948103640" class="service-link">
+                    Objednať termín <i data-lucide="arrow-right" style="width: 16px;"></i>
+                </a>
+            </div>
+
+            <div class="service-card">
+                <div>
+                    <div class="service-icon-box">
+                        <i data-lucide="user-check"></i>
+                    </div>
+                    <h3>Vlasové Poradenstvo</h3>
+                    <p>Osobná diagnostika stavu vlasov spojená s odporúčaním domácej starostlivosti pre udržanie salónneho výsledku.</p>
+                </div>
+                <a href="tel:+421948103640" class="service-link">
+                    Objednať termín <i data-lucide="arrow-right" style="width: 16px;"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="gallery-section" id="galeria">
+        <div class="gallery-container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 20px;">
+                <div>
+                    <span class="section-tag">
+                        <i data-lucide="image" style="width: 14px;"></i> Inšpirácia
+                    </span>
+                    <h2 class="section-title">Ukážka Našej Práce</h2>
+                </div>
+                <p style="max-width: 400px;">Pozrite si výsledky precíznej starostlivosti a premian moderného hairstylingu v našom salóne.</p>
+            </div>
+
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?auto=format&fit=crop&w=800&q=80" alt="Balayage vlasový styling">
+                    <div class="gallery-overlay">
+                        <div class="gallery-caption">Svetlá Balayage & Lesk</div>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=800&q=80" alt="Zdravé ošetrené vlasy">
+                    <div class="gallery-overlay">
+                        <div class="gallery-caption">Hĺbkové Čistenie & Výživa</div>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1492106087820-71f1a00d2b11?auto=format&fit=crop&w=800&q=80" alt="Spoločenský strih a fúkaná">
+                    <div class="gallery-overlay">
+                        <div class="gallery-caption">Precízny Strih & Objem</div>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1560869713-7d0a29430803?auto=format&fit=crop&w=800&q=80" alt="Vlasová kozmetika a starostlivosť">
+                    <div class="gallery-overlay">
+                        <div class="gallery-caption">Prémiové Vlasové Rituály</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="reviews-section" id="hodnotenia">
+        <div class="review-card-wrapper">
+            <span class="quote-icon">“</span>
+            
+            <div class="review-stars">
+                <i data-lucide="star" style="width: 22px; fill: currentColor;"></i>
+                <i data-lucide="star" style="width: 22px; fill: currentColor;"></i>
+                <i data-lucide="star" style="width: 22px; fill: currentColor;"></i>
+                <i data-lucide="star" style="width: 22px; fill: currentColor;"></i>
+                <i data-lucide="star" style="width: 22px; fill: currentColor;"></i>
+            </div>
+
+            <p class="review-text">
+                „Bola som v tomto salóne už niekoľkokrát a vždy som odchádzala maximálne spokojná. Pracujú s kvalitnou a profesionálnou kozmetikou, čo je na výsledku naozaj vidieť. Čistenie vlasov aj všetky kúry boli vždy precízne...“
+            </p>
+
+            <div class="author-info">
+                <div class="author-avatar">IK</div>
+                <div class="author-details">
+                    <h4>Izabela Kosmeľová</h4>
+                    <p>Overená zákazníčka • Google Recenzia</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact-section" id="kontakt">
+        <div class="contact-container">
+            <div class="contact-info-card">
+                <span class="section-tag">
+                    <i data-lucide="map-pin" style="width: 14px;"></i> Kde Nás Nájdete
+                </span>
+                <h2 class="section-title">Navštívte HB Hair & Beauty</h2>
+                <p>Tešíme sa na vašu návštevu v príjemnom prostredí nášho salónu v Námestove.</p>
+
+                <ul class="info-list">
+                    <li class="info-item">
+                        <div class="info-icon">
+                            <i data-lucide="map-pin"></i>
+                        </div>
+                        <div class="info-content">
+                            <h4>Adresa</h4>
+                            <p>Kvetná 15, 029 01 Námestovo, Slovensko</p>
+                        </div>
+                    </li>
+
+                    <li class="info-item">
+                        <div class="info-icon">
+                            <i data-lucide="phone"></i>
+                        </div>
+                        <div class="info-content">
+                            <h4>Telefón / Rezervácie</h4>
+                            <p><a href="tel:+421948103640" style="font-weight: 600; color: var(--text-main);">0948 103 640</a></p>
+                        </div>
+                    </li>
+
+                    <li class="info-item">
+                        <div class="info-icon">
+                            <i data-lucide="clock"></i>
+                        </div>
+                        <div class="info-content">
+                            <h4>Otváracie Hodiny</h4>
+                            <p>Pondelok – Piatok: od 10:00 (Podľa objednávok)</p>
+                            <p style="font-size: 0.85rem; color: #888;">Sobota – Nedeľa: Na objednávku</p>
+                        </div>
+                    </li>
+                </ul>
+
+                <div style="margin-top: 40px;">
+                    <a href="https://maps.google.com/?q=Kvetná+15,+029+01+Námestovo" target="_blank" class="btn-primary" style="width: 100%; justify-content: center;">
+                        <i data-lucide="navigation"></i>
+                        Navigovať cez Google Maps
+                    </a>
+                </div>
+            </div>
+
+            <div class="map-wrapper">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2605.123456789!2d19.483333!3d49.400000!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4715ac8e6b123456%3A0x123456789abcdef!2sKvetn%C3%A1%2015%2C%20029%2001%20N%C3%A1mestovo!5e0!3m2!1ssk!2ssk!4v1680000000000!5m2!1ssk!2ssk" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-top">
+                <div class="footer-brand">HB <span>Hair & Beauty</span></div>
+                
+                <ul class="footer-links">
+                    <li><a href="#o-nas">O Salóne</a></li>
+                    <li><a href="#sluzby">Služby</a></li>
+                    <li><a href="#galeria">Galéria</a></li>
+                    <li><a href="#hodnotenia">Hodnotenia</a></li>
+                    <li><a href="#kontakt">Kontakt</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 HB Hair & Beauty. Všetky práva vyhradené. Kvetná 15, Námestovo.</p>
+                <p>Prémiový Kadernícky Salón v Námestove</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Header Scroll Effect
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>
